@@ -13,18 +13,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxClose = document.getElementById('lightboxClose');
-  const galleryItems = document.querySelectorAll('[data-lightbox]');
 
-  if (lightbox && lightboxImg && galleryItems.length > 0) {
-    galleryItems.forEach(item => {
-      item.addEventListener('click', (e) => {
-        e.preventDefault();
-        const fullSrc = item.getAttribute('href') || item.querySelector('img')?.src;
-        if (fullSrc) {
-          lightboxImg.src = fullSrc;
-          lightbox.classList.add('active');
-        }
-      });
+  if (lightbox && lightboxImg) {
+    // Delegated so gallery items inserted later (e.g. lazy-loaded galleries) also open the lightbox.
+    document.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-lightbox]');
+      if (!item) return;
+      e.preventDefault();
+      const fullSrc = item.getAttribute('href') || item.querySelector('img')?.src;
+      if (fullSrc) {
+        lightboxImg.src = fullSrc;
+        lightbox.classList.add('active');
+      }
     });
 
     lightboxClose?.addEventListener('click', () => {
